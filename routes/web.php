@@ -19,9 +19,8 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+    Route::redirect('dashboard', '/books')->name('dashboard');
+    
 
     Route::resource('books', BookController::class)->except('show');
     Route::resource('authors', AuthorController::class)->except('show');
